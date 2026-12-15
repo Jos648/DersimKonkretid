@@ -1,0 +1,166 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile and learning preferences",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "preferredVoice": { "type": "string", "maxLength": 120 },
+        "preferredLang": { "type": "string", "enum": ["en-US", "az-AZ", "tr-TR", "auto"] },
+        "preferredSpeed": { "type": "number" },
+        "defaultLength": { "type": "integer" },
+        "defaultDifficulty": { "type": "string", "enum": ["very_easy", "easy", "medium", "advanced"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "preferredSpeed", "defaultLength", "defaultDifficulty", "createdAt", "updatedAt"]
+    },
+    "UploadedFile": {
+      "title": "UploadedFile",
+      "description": "Uploaded image, PDF, audio, or pasted source material with extracted text",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "mimeType": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "fileSize": { "type": "integer" },
+        "sourceType": { "type": "string", "enum": ["image", "pdf", "camera", "text", "audio"] },
+        "pageCount": { "type": "integer" },
+        "extractedText": { "type": "string", "maxLength": 100000 },
+        "qualityScore": { "type": "number" },
+        "qualityNotes": { "type": "string", "maxLength": 500 },
+        "storagePath": { "type": "string", "maxLength": 500 },
+        "downloadUrl": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "fileName", "mimeType", "fileSize", "sourceType", "pageCount", "extractedText", "createdAt", "updatedAt"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "Rule-based structured lesson generated from extracted or pasted text",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sourceFileId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "sourceText": { "type": "string", "maxLength": 100000 },
+        "lengthLevel": { "type": "integer" },
+        "difficulty": { "type": "string", "enum": ["very_easy", "easy", "medium", "advanced"] },
+        "formats": { "type": "array" },
+        "narrationScript": { "type": "string", "maxLength": 120000 },
+        "simpleExplanation": { "type": "string", "maxLength": 40000 },
+        "bulletPoints": { "type": "array" },
+        "examples": { "type": "array" },
+        "qaPairs": { "type": "array" },
+        "importantNotes": { "type": "array" },
+        "estimatedMinutes": { "type": "number" },
+        "wordCount": { "type": "integer" },
+        "isSaved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "sourceText", "lengthLevel", "difficulty", "formats", "narrationScript", "estimatedMinutes", "wordCount", "isSaved", "createdAt", "updatedAt"]
+    },
+    "AudioRecording": {
+      "title": "AudioRecording",
+      "description": "Recorded microphone audio, uploaded MP3/audio, or saved briefing audio track",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lessonId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "sourceType": { "type": "string", "enum": ["mic", "upload", "tts"] },
+        "mimeType": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "durationSec": { "type": "number" },
+        "fileSize": { "type": "integer" },
+        "storagePath": { "type": "string", "maxLength": 500 },
+        "downloadUrl": { "type": "string", "maxLength": 1000 },
+        "languageCode": { "type": "string", "maxLength": 32 },
+        "playbackSpeed": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "sourceType", "mimeType", "durationSec", "fileSize", "languageCode", "playbackSpeed", "createdAt", "updatedAt"]
+    },
+    "Quiz": {
+      "title": "Quiz",
+      "description": "Rule-based or manually authored multiple-choice quiz linked to a lesson",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lessonId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "questions": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "questions", "createdAt", "updatedAt"]
+    },
+    "QuizResult": {
+      "title": "QuizResult",
+      "description": "Saved quiz submission score and answer breakdown",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "quizId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "lessonId": { "type": "string", "maxLength": 128 },
+        "lessonTitle": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "score": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "percentage": { "type": "number" },
+        "answers": { "type": "array" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "quizId", "lessonTitle", "score", "totalQuestions", "percentage", "answers", "completedAt"]
+    },
+    "LearningProgress": {
+      "title": "LearningProgress",
+      "description": "Aggregated user learning progress metrics",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lessonsGenerated": { "type": "integer" },
+        "lessonsCompleted": { "type": "integer" },
+        "audioMinutesListened": { "type": "number" },
+        "quizzesCompleted": { "type": "integer" },
+        "averageQuizScore": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "lessonsGenerated", "lessonsCompleted", "audioMinutesListened", "quizzesCompleted", "averageQuizScore", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile and lesson/audio preferences"
+    },
+    "/uploadedFiles/{fileId}": {
+      "schema": { "$ref": "#/entities/UploadedFile" },
+      "description": "User-owned uploaded documents, images, and extracted texts"
+    },
+    "/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/Lesson" },
+      "description": "User-owned generated and saved lessons"
+    },
+    "/audioRecordings/{recordingId}": {
+      "schema": { "$ref": "#/entities/AudioRecording" },
+      "description": "User-owned audio recordings and uploaded audio files"
+    },
+    "/quizzes/{quizId}": {
+      "schema": { "$ref": "#/entities/Quiz" },
+      "description": "User-owned multiple-choice quizzes"
+    },
+    "/quizResults/{resultId}": {
+      "schema": { "$ref": "#/entities/QuizResult" },
+      "description": "Immutable quiz attempt history and scores"
+    },
+    "/learningProgress/{userId}": {
+      "schema": { "$ref": "#/entities/LearningProgress" },
+      "description": "Aggregated user learning progress keyed by userId"
+    }
+  }
+}

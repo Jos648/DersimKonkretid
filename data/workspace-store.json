@@ -1,0 +1,30 @@
+{
+  "guest": {
+    "profile": {
+      "uid": "guest",
+      "displayName": "Commuter Guest",
+      "email": "guest@local.studio",
+      "preferredVoice": "",
+      "preferredLang": "en-US",
+      "preferredSpeed": 1,
+      "defaultLength": 2,
+      "defaultDifficulty": "medium",
+      "createdAt": "2026-12-15T18:45:48.425Z",
+      "updatedAt": "2026-12-15T18:45:48.425Z"
+    },
+    "uploadedFiles": [],
+    "lessons": [],
+    "audioRecordings": [],
+    "quizzes": [],
+    "quizResults": [],
+    "progress": {
+      "ownerId": "guest",
+      "lessonsGenerated": 1,
+      "lessonsCompleted": 0,
+      "audioMinutesListened": 0,
+      "quizzesCompleted": 0,
+      "averageQuizScore": 0,
+      "updatedAt": "2026-12-15T18:46:05.761Z"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Lumina Audio Teacher",
+  "description": "Commute audio-briefing and AI-free teacher studio with OCR, PDF extraction, rule-based lessons, native TTS, audio recording, and quizzes.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
